@@ -20,6 +20,9 @@ js/dist/
 css/dist/
 *.min.js
 *.min.css
+!assets/
+!assets/vendor/
+!assets/vendor/**
 
 # IDE 和编辑器文件
 .idea/

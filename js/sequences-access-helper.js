@@ -31,7 +31,8 @@ class SequencesAccessHelper {
             const searchQuery = this.extractSearchQueryFromTitle(pageTitle);
             
             if (searchQuery) {
-                const sequencesUrl = `/sequences/?search=${encodeURIComponent(searchQuery)}`;
+                const rawUrl = `/sequences/?search=${encodeURIComponent(searchQuery)}`;
+                const sequencesUrl = window.rcResolveUrl ? window.rcResolveUrl(rawUrl) : rawUrl;
                 window.open(sequencesUrl, '_blank');
             }
         });

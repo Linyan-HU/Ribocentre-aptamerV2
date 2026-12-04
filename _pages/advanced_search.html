@@ -1,419 +1,686 @@
 ---
 layout: default
-title: "Advanced Search - Ribocentre Aptamer"
-excerpt: "Professional aptamer data search and analysis tools"
+title: "Search - Ribocentre Aptamer"
+excerpt: "Search across RNA aptamers, SELEX sequences, target ligands, 3D structures, and publications"
 sitemap: True
 permalink: /advanced-search/
 ---
 
-<!-- Modern search page CSS -->
-<link rel="stylesheet" href="{{ site.baseurl }}/css/advanced-search.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-<!-- Global configuration variables -->
 <script>
-    window.DASHBOARD_CONFIG = {
-        baseurl: '{{ site.baseurl }}',
-        dataPath: '{{ site.baseurl }}/search.json'
-    };
-    
-    // Search configuration
-    window.SEARCH_CONFIG = {
-        disableHeroHeightFix: true,
-        searchDelay: 300,
-        minSearchLength: 2
-    };
+  window.DASHBOARD_CONFIG = {
+    baseurl: '{{ site.baseurl }}',
+    dataPath: '{{ "/search.json" | relative_url }}'
+  };
+  window.SEARCH_CONFIG = {
+    disableHeroHeightFix: true,
+    searchDelay: 250,
+    minSearchLength: 1
+  };
 </script>
 
-<!-- Full-screen search container -->
-<div class="bento-search-page">
-    <!-- 顶部标题区 -->
-    <header class="bento-header">
-        <h1 class="bento-title">Advanced Aptamer Search</h1>
-    </header>
+<div class="rc-adv-page">
+  <header class="rc-adv-head">
+    <h1>Search Ribocentre-aptamer</h1>
+    <p class="rc-adv-lead">Search across 191 RNA aptamer families, 509 SELEX sequences, target ligands, 3D PDB structures, and 669 publications.</p>
+  </header>
 
-    <!-- 主体Bento区块 -->
-    <main class="bento-main">
-        <!-- 搜索卡片 -->
-        <section class="bento-card search-card gradient-card gradient-main">
-            <div class="search-input-bento">
-                <i class="fas fa-search"></i>
-                <input type="text" id="mainSearchInput" placeholder="Search by name, sequence, target, or keyword..." autocomplete="off">
-                <button id="clearSearch" title="Clear"><i class="fas fa-times"></i></button>
-            </div>
-        </section>
+  <form class="rc-adv-searchbar" id="rcAdvSearchForm" role="search">
+    <span class="rc-adv-search-icon" aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17.5 17.5"/></svg>
+    </span>
+    <input type="text" id="mainSearchInput" placeholder="Search by aptamer name, target, sequence (e.g. GGAAGAA), or keyword…" aria-label="Search RNA aptamers" autocomplete="off">
+    <button type="button" id="clearSearch" class="rc-adv-clear" title="Clear query" aria-label="Clear query" hidden>&times;</button>
+    <button type="submit" id="submitSearch" class="rc-adv-submit">Search</button>
+  </form>
 
-        <!-- 筛选卡片 -->
-        <section class="bento-card filter-card gradient-card gradient-filter">
-            <div class="filter-header">
-                <span><i class="fas fa-sliders-h"></i> Filters</span>
-                <button id="toggleFilters"><i class="fas fa-chevron-down"></i></button>
-            </div>
-            <div class="filter-content collapsed" id="filtersContent">
-                <div class="filter-group">
-                    <label>Year</label>
-                    <input type="number" id="yearFrom" placeholder="From">
-                    <span>—</span>
-                    <input type="number" id="yearTo" placeholder="To">
-                </div>
-                <div class="filter-group">
-                    <label>Length</label>
-                    <input type="number" id="lengthFrom" placeholder="Min">
-                    <span>—</span>
-                    <input type="number" id="lengthTo" placeholder="Max">
-                </div>
-                <div class="filter-group">
-                    <label>GC Content %</label>
-                    <input type="number" id="gcFrom" placeholder="Min">
-                    <span>—</span>
-                    <input type="number" id="gcTo" placeholder="Max">
-                </div>
-                <div class="filter-group">
-                    <label>Target Type</label>
-                    <select id="targetType">
-                        <option value="">All</option>
-                        <option value="Proteins">Proteins</option>
-                        <option value="Small molecules">Small molecules</option>
-                        <option value="Cells">Cells</option>
-                        <option value="Nucleic acids">Nucleic acids</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label>Affinity</label>
-                    <select id="affinityRange">
-                        <option value="">All</option>
-                        <option value="pM">pM</option>
-                        <option value="nM">nM</option>
-                        <option value="μM">μM</option>
-                        <option value="mM">mM</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label>Result Type</label>
-                    <select id="resultType">
-                        <option value="">All</option>
-                        <option value="sequence">Sequence</option>
-                        <option value="page">Page</option>
-                    </select>
-                </div>
-                <div class="filter-actions">
-                    <button id="resetFilters" class="bento-btn secondary"><i class="fas fa-undo"></i> Reset</button>
-                    <button id="applyFilters" class="bento-btn primary"><i class="fas fa-search"></i> Apply</button>
-                </div>
-            </div>
-        </section>
+  <div class="rc-adv-examples">
+    <span>Try:</span>
+    <button type="button" class="example-tag" data-example="ATP">ATP</button>
+    <button type="button" class="example-tag" data-example="Thrombin">Thrombin</button>
+    <button type="button" class="example-tag" data-example="Theophylline">Theophylline</button>
+    <button type="button" class="example-tag" data-example="Tetracycline">Tetracycline</button>
+    <button type="button" class="example-tag" data-example="Spinach">Spinach</button>
+    <button type="button" class="example-tag" data-example="T4 gp43">T4 gp43</button>
+  </div>
 
-        <!-- 结果卡片 -->
-        <section class="bento-card results-card gradient-card gradient-results">
-            <div class="results-header">
-                <span id="resultsCount">0 results</span>
-                <span id="searchTime"></span>
-                <div class="results-controls">
-                    <div class="sort-controls">
-                        <label for="sortBy">Sort by:</label>
-                        <select id="sortBy">
-                            <option value="relevance">Relevance</option>
-                            <option value="year">Year</option>
-                            <option value="length">Length</option>
-                            <option value="gc-content">GC Content</option>
-                            <option value="affinity">Affinity</option>
-                        </select>
-                    </div>
-                    <button class="export-btn" id="exportResults" title="Export CSV"><i class="fas fa-file-csv"></i></button>
-                    <button class="export-btn" id="saveResults" title="Save JSON"><i class="fas fa-save"></i></button>
-                    <button class="view-btn active" data-view="list"><i class="fas fa-list"></i></button>
-                    <button class="view-btn" data-view="table"><i class="fas fa-table"></i></button>
-                </div>
-            </div>
-            <div class="results-list" id="resultsList"></div>
-            <div class="pagination" id="paginationContainer">
-                <div class="page-numbers" id="pageNumbers"></div>
-            </div>
-        </section>
-    </main>
-
-    <!-- 浮动操作按钮 -->
-    <div class="bento-fab-group">
-        <button class="bento-fab bento-fab-top" id="backToTop" title="Back to top">
-            <i class="fas fa-arrow-up"></i>
-            <span class="fab-tooltip">Back to top</span>
-        </button>
+  <section class="rc-adv-filter-panel filter-card">
+    <div class="rc-adv-filter-bar filter-header">
+      <span class="rc-adv-filter-title"><i class="fas fa-sliders-h" aria-hidden="true"></i> Advanced Filters</span>
+      <button type="button" id="toggleFilters" class="rc-adv-filter-toggle" aria-expanded="false" aria-controls="filtersContent">
+        <span class="rc-adv-toggle-label">Show filters</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+      </button>
     </div>
+
+    <div class="filter-content collapsed" id="filtersContent">
+      <div class="rc-adv-filter-grid">
+        <div class="filter-group">
+          <label for="yearFrom">Year</label>
+          <div class="rc-adv-range">
+            <input type="number" id="yearFrom" placeholder="From" min="1990" max="2030">
+            <span>–</span>
+            <input type="number" id="yearTo" placeholder="To" min="1990" max="2030">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="lengthFrom">Length (nt)</label>
+          <div class="rc-adv-range">
+            <input type="number" id="lengthFrom" placeholder="Min" min="1">
+            <span>–</span>
+            <input type="number" id="lengthTo" placeholder="Max" min="1">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="gcFrom">GC Content (%)</label>
+          <div class="rc-adv-range">
+            <input type="number" id="gcFrom" placeholder="Min" min="0" max="100">
+            <span>–</span>
+            <input type="number" id="gcTo" placeholder="Max" min="0" max="100">
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="targetType">Target Type</label>
+          <select id="targetType">
+            <option value="">All</option>
+            <option value="Proteins">Proteins</option>
+            <option value="Small molecules">Small molecules</option>
+            <option value="Cells">Cells</option>
+            <option value="Nucleic acids">Nucleic acids</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="affinityRange">Affinity Scale</label>
+          <select id="affinityRange">
+            <option value="">All</option>
+            <option value="pM">pM</option>
+            <option value="nM">nM</option>
+            <option value="μM">μM</option>
+            <option value="mM">mM</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="resultType">Result Type</label>
+          <select id="resultType">
+            <option value="">All</option>
+            <option value="sequence">Sequence</option>
+            <option value="page">Page</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" id="resetFilters" class="bento-btn secondary">Reset</button>
+        <button type="button" id="applyFilters" class="bento-btn primary">Apply Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="rc-adv-results results-card">
+    <div class="results-header" id="resultsHeader" style="display: none;">
+      <div class="rc-adv-summary">
+        <strong id="resultsCount">0 results</strong>
+        <span id="searchTime"></span>
+      </div>
+      <div class="results-controls">
+        <div class="sort-controls">
+          <label for="sortBy">Sort by:</label>
+          <select id="sortBy">
+            <option value="relevance">Relevance</option>
+            <option value="year">Year</option>
+            <option value="length">Length</option>
+            <option value="gc-content">GC Content</option>
+            <option value="affinity">Affinity</option>
+          </select>
+        </div>
+        <button type="button" class="rc-adv-iconbtn export-btn" id="exportResults" title="Export CSV" aria-label="Export CSV"><i class="fas fa-file-csv" aria-hidden="true"></i> CSV</button>
+        <button type="button" class="rc-adv-iconbtn export-btn" id="saveResults" title="Save JSON" aria-label="Save JSON"><i class="fas fa-download" aria-hidden="true"></i> JSON</button>
+        <div class="rc-adv-viewgroup" role="group" aria-label="Result view mode">
+          <button type="button" class="rc-adv-iconbtn view-btn active" data-view="list" title="List view" aria-label="List view"><i class="fas fa-list" aria-hidden="true"></i></button>
+          <button type="button" class="rc-adv-iconbtn view-btn" data-view="table" title="Table view" aria-label="Table view"><i class="fas fa-table" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="searchPlaceholder" class="rc-adv-empty">
+      <p class="rc-adv-empty-title">Start searching Ribocentre-aptamer</p>
+      <p class="rc-adv-empty-desc">Enter a molecule or protein name (e.g. <code>ATP</code>, <code>Thrombin</code>), an RNA sequence motif, a discovery year, or choose any quick example above. You can also refine hits by sequence length, GC content, and affinity scale using the filters panel.</p>
+    </div>
+
+    <div id="loadingState" class="rc-adv-loading" style="display: none;">Searching records…</div>
+    <div class="results-list" id="resultsList"></div>
+    <div class="pagination" id="paginationContainer" style="display: none;">
+      <div class="page-numbers" id="pageNumbers"></div>
+    </div>
+  </section>
 </div>
 
-<!-- Search functionality JavaScript -->
-<script src="{{ site.baseurl }}/js/search-utils.js"></script>
-<script src="{{ site.baseurl }}/js/advanced-search.js"></script>
+<script src="{{ '/js/search-utils.js' | relative_url }}"></script>
+<script src="{{ '/js/advanced-search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
-<!-- Apple风格Bento UI核心样式 -->
 <style>
-.bento-search-page {
-    min-height: calc(100vh - 200px);
-    background: linear-gradient(135deg, #f8fafc 0%, #e9e9f3 100%);
-    padding: 20px 0;
-    margin-top: 20px;
-    font-family: 'SF Pro Display', 'Segoe UI', Arial, sans-serif;
+.rc-adv-page {
+  display: grid;
+  gap: 20px;
 }
-.bento-header {
-    text-align: center;
-    padding: 40px 20px 30px 20px;
+
+.rc-adv-head h1 {
+  margin: 0 0 6px;
 }
-.bento-title {
-    font-size: 2.8rem;
-    font-weight: 700;
-    color: #222;
-    letter-spacing: -1px;
-    margin-bottom: 10px;
+
+.rc-adv-lead {
+  margin: 0 !important;
+  color: var(--textPrimary);
 }
-.bento-subtitle {
-    font-size: 1.2rem;
-    color: #666;
-    font-weight: 400;
+
+.rc-adv-searchbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadowSoft);
 }
-.bento-main {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    max-width: 900px;
-    margin: 0 auto 60px auto;
+
+.rc-adv-searchbar:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(82, 0, 73, 0.14);
 }
-.bento-card {
-    background: #fff;
-    border-radius: 28px;
-    box-shadow: 0 8px 32px rgba(60,60,60,0.08), 0 1.5px 4px rgba(0,0,0,0.03);
-    padding: 36px 32px;
-    margin: 0 12px;
-    transition: box-shadow 0.2s;
+
+.rc-adv-search-icon {
+  display: inline-flex;
+  color: var(--textPrimary);
+  flex-shrink: 0;
 }
-.bento-card:hover {
-    box-shadow: 0 16px 48px rgba(60,60,60,0.12), 0 2px 8px rgba(0,0,0,0.04);
+
+.rc-main .rc-adv-searchbar input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--textPrimary);
+  font-size: var(--type-body-size);
+  outline: none;
 }
-.search-input-bento {
-    display: flex;
-    align-items: center;
-    background: #f5f6fa;
-    border-radius: 18px;
-    box-shadow: 0 2px 8px rgba(60,60,60,0.04);
-    padding: 0 20px;
-    height: 60px;
-    font-size: 1.2rem;
-    position: relative;
+
+.rc-main .rc-adv-searchbar button.rc-adv-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--surfaceAlt) !important;
+  color: var(--textPrimary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
 }
-.search-input-bento:focus-within {
-    background: #fff;
+
+.rc-main .rc-adv-searchbar button.rc-adv-clear:not(.visible) {
+  display: none !important;
 }
-.search-input-bento i {
-    color: #888;
-    font-size: 1.3em;
-    margin-right: 16px;
+
+.rc-main .rc-adv-searchbar button.rc-adv-clear:hover {
+  background: var(--primarySoft) !important;
+  color: var(--primary);
 }
-.search-input-bento input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-size: 1.1em;
-    outline: none;
-    color: #222;
+
+.rc-main .rc-adv-searchbar button.rc-adv-submit {
+  flex-shrink: 0;
+  padding: 10px 22px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: var(--type-body-size);
+  cursor: pointer;
 }
-.search-input-bento button {
-    background: none;
-    border: none;
-    color: #bbb;
-    font-size: 1.2em;
-    margin-left: 10px;
-    cursor: pointer;
-    transition: color 0.2s;
+
+.rc-main .rc-adv-searchbar button.rc-adv-submit:hover {
+  background: var(--primaryHover) !important;
 }
-.search-input-bento button:hover {
-    color: #d00;
+
+.rc-adv-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-footnote-size);
 }
-.filter-card {
-    padding-top: 18px;
-    padding-bottom: 18px;
+
+.rc-adv-examples > span {
+  font-weight: 600;
+  color: var(--textPrimary);
 }
-.filter-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 1.1em;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 18px;
+
+.rc-main .rc-adv-examples button.example-tag {
+  padding: 4px 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  background: var(--surfaceAlt) !important;
+  color: var(--primary) !important;
+  font-size: var(--type-footnote-size) !important;
+  font-weight: 600;
+  cursor: pointer;
 }
-.filter-header button {
-    background: none;
-    border: none;
-    font-size: 1.2em;
-    color: #888;
-    cursor: pointer;
-    transition: color 0.2s;
+
+.rc-main .rc-adv-examples button.example-tag:hover {
+  background: var(--primarySoft) !important;
 }
-.filter-header button:hover {
-    color: #222;
+
+.rc-adv-filter-panel {
+  border: 1px solid rgba(82, 0, 73, 0.16);
+  border-radius: 14px;
+  background: var(--surfaceAlt);
+  padding: 14px 18px;
 }
-.filter-content {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    transition: max-height 0.3s;
+
+.rc-adv-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-.filter-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #f5f6fa;
-    border-radius: 12px;
-    padding: 10px 16px;
-    margin-bottom: 8px;
+
+.rc-adv-filter-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--type-body-size);
+  font-weight: 700;
+  color: var(--primary);
 }
-.filter-group label {
-    font-weight: 500;
-    color: #555;
-    margin-right: 6px;
+
+.rc-main button.rc-adv-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--textPrimary) !important;
+  font-size: var(--type-footnote-size) !important;
+  font-weight: 600;
+  cursor: pointer;
 }
-.filter-group input, .filter-group select {
-    width: 80px;
-    border: none;
-    background: #fff;
-    border-radius: 6px;
-    padding: 6px 8px;
-    font-size: 1em;
-    color: #222;
-    box-shadow: 0 1px 2px rgba(60,60,60,0.04);
-    outline: none;
+
+.rc-adv-page .filter-content.collapsed {
+  display: none;
 }
-.filter-actions {
-    display: flex;
-    gap: 16px;
-    margin-top: 10px;
+
+.rc-adv-page .filter-content {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(82, 0, 73, 0.12);
 }
-.bento-btn {
-    border: none;
-    border-radius: 8px;
-    padding: 10px 22px;
-    font-size: 1em;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+
+.rc-adv-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
-.bento-btn.primary {
-    background: #222;
-    color: #fff;
+
+.rc-adv-page .filter-group {
+  display: grid;
+  gap: 6px;
+  align-content: start;
 }
-.bento-btn.secondary {
-    background: #f5f6fa;
-    color: #222;
+
+.rc-adv-page .filter-group label {
+  margin: 0;
+  font-size: var(--type-footnote-size);
+  font-weight: 600;
+  color: var(--textPrimary);
 }
-.bento-btn.primary:hover {
-    background: #444;
+
+.rc-adv-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.bento-btn.secondary:hover {
-    background: #e9e9f3;
+
+.rc-main .rc-adv-range input,
+.rc-main .rc-adv-page .filter-group select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  background: var(--surface) !important;
+  color: var(--textPrimary) !important;
+  font-size: var(--type-footnote-size) !important;
 }
-.results-card {
-    padding-top: 18px;
-    padding-bottom: 18px;
+
+.rc-adv-page .filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
 }
-.results-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-    font-size: 1.1em;
-    color: #333;
+
+.rc-main .bento-btn {
+  padding: 8px 18px !important;
+  border-radius: 9px !important;
+  font-size: var(--type-footnote-size) !important;
+  font-weight: 700;
+  cursor: pointer;
 }
-.results-controls {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+
+.rc-main .bento-btn.primary {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary) !important;
 }
-.results-list {
-    min-height: 200px;
+
+.rc-main .bento-btn.secondary {
+  background: var(--surface) !important;
+  color: var(--textPrimary) !important;
+  border: 1px solid var(--border) !important;
 }
-.pagination {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 18px;
+
+.rc-adv-results .results-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(82, 0, 73, 0.14);
+  border-radius: 12px;
+  background: var(--surfaceAlt);
 }
-.bento-fab-group {
-    position: fixed;
-    right: 32px;
-    bottom: 32px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    z-index: 50;
+
+.rc-adv-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--type-body-size);
 }
-.bento-fab {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 4px 16px rgba(60,60,60,0.10);
-    color: #222;
-    font-size: 1.4em;
-    border: none;
-    cursor: pointer;
-    transition: box-shadow 0.2s, background 0.2s;
+
+.rc-adv-summary span {
+  font-size: var(--type-footnote-size);
+  color: var(--textPrimary);
 }
-.bento-fab:hover {
-    background: #f5f6fa;
-    box-shadow: 0 8px 32px rgba(60,60,60,0.16);
+
+.rc-adv-results .results-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
-.bento-fab.bento-fab-top {
-    background: linear-gradient(135deg, #fffbe6 0%, #ffd6e0 100%) !important;
-    color: #520049;
-    box-shadow: 0 4px 16px rgba(60,60,60,0.10);
-    border: 2px solid #ffd6e0;
-    transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+
+.rc-adv-results .sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--type-footnote-size);
 }
-.bento-fab.bento-fab-top:hover {
-    background: linear-gradient(135deg, #ffd6e0 0%, #fffbe6 100%) !important;
-    color: #fff;
-    box-shadow: 0 8px 32px rgba(60,60,60,0.16);
+
+.rc-adv-results .sort-controls label {
+  margin: 0;
+  font-weight: 600;
 }
+
+.rc-main .rc-adv-results .sort-controls select {
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  font-size: var(--type-footnote-size) !important;
+}
+
+.rc-main button.rc-adv-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--textPrimary) !important;
+  font-size: var(--type-footnote-size) !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rc-main button.rc-adv-iconbtn:hover,
+.rc-main button.rc-adv-iconbtn.active {
+  background: var(--primarySoft) !important;
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.rc-adv-viewgroup {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.rc-adv-empty,
+.rc-adv-loading {
+  padding: 28px 24px;
+  border: 1px dashed rgba(82, 0, 73, 0.24);
+  border-radius: 14px;
+  background: var(--surfaceAlt);
+  text-align: left;
+}
+
+.rc-adv-empty-title {
+  margin: 0 0 6px !important;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.rc-adv-empty-desc {
+  margin: 0 !important;
+  color: var(--textPrimary);
+  font-size: var(--type-body-size);
+}
+
+.rc-adv-page .results-list {
+  display: grid;
+  gap: 14px;
+}
+
+.rc-adv-page .result-item-list {
+  padding: 18px 20px;
+  border: 1px solid rgba(82, 0, 73, 0.14);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.rc-adv-page .result-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+
+.rc-adv-page .result-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  line-height: 1.35 !important;
+}
+
+.rc-adv-page .result-title a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.rc-adv-page .result-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rc-adv-page .tag,
+.rc-main .rc-adv-page button.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(82, 0, 73, 0.18) !important;
+  background: var(--primarySoft) !important;
+  color: var(--primary) !important;
+  font-size: var(--type-footnote-size) !important;
+  font-weight: 600;
+}
+
+.rc-adv-page .result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 8px;
+  font-size: var(--type-footnote-size);
+  color: var(--textPrimary);
+}
+
+.rc-adv-page .result-description {
+  font-size: var(--type-body-size);
+  line-height: 1.55;
+  color: var(--textPrimary);
+}
+
+.rc-adv-page .sequence-info-row {
+  margin-top: 4px;
+}
+
+.rc-adv-page .sequence-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.rc-adv-page .sequence-match {
+  background: #f5d8ff;
+  color: #3b0034;
+  font-weight: 700;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.rc-main .rc-adv-page button.btn-toggle-sequence {
+  padding: 2px 10px !important;
+  margin-left: 6px;
+  font-size: var(--type-footnote-size) !important;
+}
+
+.rc-adv-page .results-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+}
+
+.rc-adv-page .results-table th {
+  background: var(--surfaceAlt);
+  color: var(--primary);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.rc-adv-page .results-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(82, 0, 73, 0.12);
+  vertical-align: top;
+}
+
+.rc-adv-page .pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.rc-adv-page .page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rc-adv-page .page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rc-adv-page .page-number.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.rc-adv-page mark,
+.rc-adv-page .search-highlight {
+  background: #f3d7fb;
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+html[data-theme="dark"] .rc-adv-page .sequence-match {
+  background: #5b2566;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .rc-adv-page mark,
+html[data-theme="dark"] .rc-adv-page .search-highlight {
+  background: #4b1d56;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .rc-adv-page :is(.rc-adv-filter-panel, .rc-adv-results .results-header, .rc-adv-empty, .rc-adv-loading, .result-item-list) {
+  background: var(--surfaceAlt) !important;
+  border-color: var(--border) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .rc-adv-page :is(.rc-adv-filter-title, .result-title a, .rc-adv-empty-title, .page-number) {
+  color: var(--primary) !important;
+}
+
+html[data-theme="dark"] .rc-adv-page .page-number.active {
+  background: var(--primary) !important;
+  color: #130d16 !important;
+}
+
 @media (max-width: 900px) {
-    .bento-main { max-width: 100%; }
-    .bento-card { margin: 0 4px; }
+  .rc-adv-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
+
 @media (max-width: 600px) {
-    .bento-header { padding: 36px 8px 18px 8px; }
-    .bento-title { font-size: 2rem; }
-    .bento-main { gap: 18px; }
-    .bento-card { padding: 18px 8px; }
-    .bento-fab-group { right: 12px; bottom: 12px; }
+  .rc-adv-filter-grid {
+    grid-template-columns: 1fr;
+  }
+  .rc-adv-searchbar {
+    padding: 5px 5px 5px 12px;
+  }
 }
-
-/* 排序控件样式 */
-.sort-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.sort-controls label {
-    font-weight: 500;
-    color: #555;
-}
-
-@media (max-width: 768px) {
-    .results-controls {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-}
-
-/* 默认：两张卡片都与普通内容同层级 */
-.search-card,
-.filter-card{
-    z-index:1 !important;          /* 不再是 –1，也不会压住 header 结果 */
-}
-
-/* 获得焦点或 sticky 时：把 search-card 抬高 */
-.search-card.focused,
-.search-card.sticky{
-    z-index:1100 !important;       /* 高于 header 1020，始终在最上方 */
-}
-</style> 
+</style>

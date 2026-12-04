@@ -1,0 +1,22 @@
+- label: Home
+  path: /
+- label: Aptamers
+  children:
+    - label: Aptamers
+      path: /Ribocentre-aptamer/
+    - label: Fluorescence
+      path: /fluorescence/
+- label: Applications
+  path: /applications/
+- label: Publications
+  path: /publications/
+- label: Download
+  children:
+    - label: Sequences
+      path: /sequences/
+    - label: Structures
+      path: /structures/
+- label: Search
+  path: /advanced-search/
+- label: Help
+  path: /helps/

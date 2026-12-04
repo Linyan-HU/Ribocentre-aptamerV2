@@ -4,26 +4,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <!--<link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl | prepend: site.url}}>-->
-  <link rel="stylesheet" href="/css/main.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/css/search-override.css">
+  <script src="{{ '/js/ribocentre-theme.js' | relative_url }}"></script>
+  <script src="{{ '/js/rc-links.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="shortcut icon" type ="image/x-icon" href="{{ site.url }}{{ site.baseurl }}/favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
 
-  <!-- 全站统一加载 jQuery（3.5.1），避免重复加载导致插件失效 -->
-  <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
-
+  <script src="{{ '/assets/vendor/jquery-3.5.1.min.js' | relative_url }}"></script>
 {% include custom_styles/aptamer_styles.html %}
 {% if jekyll.environment == 'production' %}
 {% include analytics.html %}
 {% endif %}
-
-  <!-- Font Awesome for icons (if not already loaded) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
-  
-  <!-- Sequences Access Helper - 自动为aptamer页面添加访问按钮 -->
-  <script src="{{ site.baseurl }}/js/sequences-access-helper.js"></script>
+  <script src="{{ '/js/sequences-access-helper.js' | relative_url }}" defer></script>
 
-  <link rel="stylesheet" href="{{ site.baseurl }}/css/foldbridge-v2.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/css/foldbridge-purple.css">
+  {% assign asset_v = site.time | date: '%s' %}
+  <link rel="preload" as="image" href="{{ '/images/riboaptamer-logo.png' | relative_url }}?v={{ asset_v }}">
+  <link rel="stylesheet" href="{{ '/css/foldbridge-tokens.css' | relative_url }}?v={{ asset_v }}">
+  <link rel="stylesheet" href="{{ '/css/foldbridge-style.css' | relative_url }}?v={{ asset_v }}">
+  {% if page.url == '/' %}
+  <link rel="stylesheet" href="{{ '/css/home-portal.css' | relative_url }}?v={{ asset_v }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/css/ui-icons.css' | relative_url }}?v={{ asset_v }}">
+  <link rel="stylesheet" href="{{ '/css/riboaptamer-v2.css' | relative_url }}?v={{ asset_v }}">
 </head>

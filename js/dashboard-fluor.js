@@ -119,7 +119,8 @@
                 // Aptamer name 列
                 let nameHTML = safe(item.name);
                 if (item.more_info && item.more_info.trim() !== '') {
-                    nameHTML = `<a href="${item.more_info}" target="_blank">${safe(item.name)}</a>`;
+                    const infoHref = window.rcResolveUrl ? window.rcResolveUrl(item.more_info) : item.more_info;
+                    nameHTML = `<a href="${infoHref}" target="_blank">${safe(item.name)}</a>`;
                 }
 
                 // Ligand

@@ -204,7 +204,7 @@ const DataModule = {
 
 // ====== 分类配色映射（自动加载） ======
 let categoryPaletteMap = {};
-fetch('/apidata/palette_map_20250806_231255.json')
+fetch(((window.DASHBOARD_CONFIG && window.DASHBOARD_CONFIG.baseurl) || '') + '/apidata/palette_map_20250806_231255.json')
   .then(res => res.json())
   .then(data => { categoryPaletteMap = data; });
 
@@ -315,15 +315,15 @@ const ChartModule = {
             margin: { l: 60, r: 20, t: 30, b: 50 },
             xaxis: {
                 title: 'Year',
-                titlefont: { size: 12, color: '#555' },
-                tickfont: { size: 10, color: '#555' },
+                titlefont: { size: 12, color: '#1A1A1A' },
+                tickfont: { size: 11, color: '#1A1A1A' },
                 gridcolor: 'rgba(0,0,0,0.1)',
                 showgrid: true
             },
             yaxis: {
                 title: 'Count',
-                titlefont: { size: 12, color: '#555' },
-                tickfont: { size: 10, color: '#555' },
+                titlefont: { size: 12, color: '#1A1A1A' },
+                tickfont: { size: 11, color: '#1A1A1A' },
                 gridcolor: 'rgba(0,0,0,0.1)',
                 showgrid: true
             },
@@ -588,15 +588,15 @@ const ChartModule = {
                 margin: { l: 60, r: 30, t: 30, b: 50 },
                 xaxis: {
                     title: 'Sequence Length (bp)',
-                    titlefont: { size: 12, color: '#555' },
-                    tickfont: { size: 10, color: '#555' },
+                    titlefont: { size: 12, color: '#1A1A1A' },
+                    tickfont: { size: 11, color: '#1A1A1A' },
                     gridcolor: 'rgba(0,0,0,0.1)',
                     showgrid: true
                 },
                 yaxis: {
                     title: 'GC Content (%)',
-                    titlefont: { size: 12, color: '#555' },
-                    tickfont: { size: 10, color: '#555' },
+                    titlefont: { size: 12, color: '#1A1A1A' },
+                    tickfont: { size: 11, color: '#1A1A1A' },
                     gridcolor: 'rgba(0,0,0,0.1)',
                     showgrid: true
                 },
@@ -709,15 +709,15 @@ const ChartModule = {
             margin: { l: 60, r: 30, t: 30, b: 50 },
             xaxis: {
                 title: 'Sequence Length (bp)',
-                titlefont: { size: 12, color: '#555' },
-                tickfont: { size: 10, color: '#555' },
+                titlefont: { size: 12, color: '#1A1A1A' },
+                tickfont: { size: 11, color: '#1A1A1A' },
                 gridcolor: 'rgba(0,0,0,0.1)',
                 showgrid: true
             },
             yaxis: {
                 title: 'GC Content (%)',
-                titlefont: { size: 12, color: '#555' },
-                tickfont: { size: 10, color: '#555' },
+                titlefont: { size: 12, color: '#1A1A1A' },
+                tickfont: { size: 11, color: '#1A1A1A' },
                 gridcolor: 'rgba(0,0,0,0.1)',
                 showgrid: true
             },
@@ -1356,9 +1356,9 @@ const TableModule = {
             const processedSeqName = handleEmptyValue(item['Named']);
             let seqNameHTML = processedSeqName;
             if (processedSeqName !== 'N/A') {
-                // 构造到sequences页面的链接，使用Named作为搜索查询
                 const searchQuery = encodeURIComponent(processedSeqName);
-                seqNameHTML = `<a href="/sequences/?search=${searchQuery}" target="_blank">${processedSeqName}</a>`;
+                const seqHref = window.rcResolveUrl ? window.rcResolveUrl(`/sequences/?search=${searchQuery}`) : `/sequences/?search=${searchQuery}`;
+                seqNameHTML = `<a href="${seqHref}" target="_blank">${processedSeqName}</a>`;
             }
 
             // 2. Aptamer Name - 使用 Linker name(page name) 字段，使用Linker的链接（与导出逻辑保持一致）
@@ -1386,11 +1386,7 @@ const TableModule = {
             let aptamerNameHTML = processedAptamerName;
             const processedLinker = handleEmptyValue(item.Linker);
             if (processedLinker !== 'N/A' && processedAptamerName !== 'N/A') {
-                // 确保链接以斜杠开头
-                let linkerUrl = processedLinker;
-                if (!linkerUrl.startsWith('/')) {
-                    linkerUrl = '/' + linkerUrl;
-                }
+                const linkerUrl = window.rcResolveUrl ? window.rcResolveUrl(processedLinker) : processedLinker;
                 aptamerNameHTML = `<a href="${linkerUrl}" target="_blank">${processedAptamerName}</a>`;
             }
 

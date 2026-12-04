@@ -1,0 +1,261 @@
+/* Ribocentre-aptamer V2 integration overrides:
+   neutralizes legacy nested layout wrappers and harmonizes aptamer subpages,
+   interactive Plotly dashboards, Bento search, and detail pages with the FoldBridge shell. */
+
+body.rc-foldbridge {
+  padding-top: 0 !important;
+  letter-spacing: 0 !important;
+  font-family: var(--fontFamily) !important;
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+  color: var(--textPrimary) !important;
+}
+
+.rc-foldbridge :is(h1, h2, h3, h4, h5, h6, p, li, td, th, a, button, input, select, textarea, label, span, div):not(.fas):not(.far):not(.fab):not([class*="fa-"]):not(code):not(pre):not(.sequence):not(.sequence-text) {
+  font-family: var(--fontFamily);
+  letter-spacing: normal;
+}
+
+.rc-foldbridge h1 { font-size: var(--type-title-size); line-height: 1.2; }
+.rc-foldbridge h2 { font-size: var(--type-section-size); line-height: 1.25; }
+.rc-foldbridge :is(h3, h4) { font-size: var(--type-body-size); line-height: 1.35; }
+.rc-band-hero h2 { font-size: var(--type-title-size) !important; line-height: 1.18 !important; }
+.rc-band .rc-section-head h2, .rc-about-copy h2, .rc-cite-box h2, .rc-news-box h2 { font-size: var(--type-section-size) !important; }
+
+.rc-main .amir-container {
+  font-family: var(--fontFamily) !important;
+}
+
+.rc-foldbridge [hidden] { display: none !important; }
+.rc-header .rc-brand-copy h1 { font-size: var(--type-title-size); }
+
+/* Flatten legacy .wrapper / .box_style / .well / .sectiontitle nesting inside .rc-content-row */
+.rc-foldbridge:not(.rc-home) .rc-main .wrapper,
+.rc-foldbridge:not(.rc-home) .rc-main .box_style {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.rc-foldbridge:not(.rc-home) .rc-main .wrapper > br,
+.rc-foldbridge:not(.rc-home) .rc-main > .rc-content-row > br {
+  display: none;
+}
+
+.rc-foldbridge:not(.rc-home) .rc-main .wrapper > .well,
+.rc-foldbridge:not(.rc-home) .rc-main .sectiontitle > .well,
+.rc-foldbridge:not(.rc-home) .rc-main article.post > .well {
+  max-width: 100% !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.rc-foldbridge:not(.rc-home) .rc-main .sectiontitle {
+  max-width: 100% !important;
+  width: 100% !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.rc-foldbridge:not(.rc-home) .rc-main .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Hide legacy floating navBall/sideNav when unified sticky left sidebar TOC is active */
+.rc-content-row.rc-has-toc .nav-ball,
+.rc-content-row.rc-has-toc .side-nav,
+.rc-content-row.rc-has-toc .nav-overlay,
+.rc-content-row.rc-has-toc #navBall,
+.rc-content-row.rc-has-toc #sideNav,
+.rc-content-row.rc-has-toc #overlay {
+  display: none !important;
+}
+
+/* Keep drop-cap styling scoped cleanly only to article prose, never header, section banners, or UI cards */
+.rc-header p::first-letter,
+.rc-footer p::first-letter,
+.rc-doc-toc p::first-letter,
+.rc-portal p::first-letter,
+.bento-search-page p::first-letter,
+.rc-main .header_box::first-letter,
+.rc-main .blowheader_box::first-letter,
+.rc-main .meta::first-letter,
+.rc-main .post-meta::first-letter {
+  font-weight: inherit !important;
+  font-size: inherit !important;
+  color: inherit !important;
+}
+
+/* Remove duplicate nested shadow card & timeline pseudo-element collision on aptamer detail pages */
+.rc-foldbridge:not(.rc-home) .rc-main .post,
+.rc-foldbridge:not(.rc-home) .rc-main .post-content {
+  box-shadow: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.rc-main .timeline-content::before,
+.rc-main .timeline-item::after {
+  display: none !important;
+}
+
+/* Header box / section banners on aptamer subpages */
+.rc-main .header_box {
+  background: var(--surfaceAlt) !important;
+  color: var(--primary) !important;
+  border-left: 3px solid var(--primary) !important;
+  border-radius: 8px;
+  padding: 10px 16px !important;
+  margin: 24px 0 16px !important;
+  font-size: var(--type-section-size) !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+
+.rc-main .section-title {
+  color: var(--primary);
+  scroll-margin-top: 72px;
+}
+
+/* Ensure Plotly & dashboard panels sit cleanly inside the 1344px rail */
+.rc-main .dashboard-section {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.rc-main .amir-container {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.rc-main .chart-wrapper,
+.rc-main .analysis-wrapper,
+.rc-main .data-table-section,
+.rc-main .filter-controls {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadowSoft);
+}
+
+.rc-main .chart-title,
+.rc-main .filter-title {
+  color: var(--textPrimary) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+.rc-main .chart-info,
+.rc-main .summary-label,
+.rc-main .summary-unit {
+  color: var(--textSecondary) !important;
+}
+
+.rc-main .summary-card {
+  background: var(--surfaceAlt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.rc-main .summary-count,
+.rc-main .summary-percentage {
+  color: var(--primary) !important;
+}
+
+.rc-main .filter-btn.reset-btn {
+  background: var(--surfaceAlt);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.rc-main .filter-btn.export-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary);
+}
+
+.rc-main .filter-btn.export-btn:hover {
+  background: var(--primaryHover);
+}
+
+/* Bento Advanced Search Page harmonization */
+.rc-main .bento-search-page {
+  background: transparent !important;
+  padding: 0 !important;
+  min-height: auto !important;
+}
+
+.rc-main .bento-header {
+  padding: 0 0 16px !important;
+  margin-bottom: 16px !important;
+  text-align: left !important;
+}
+
+.rc-main .bento-title {
+  color: var(--textPrimary) !important;
+  font-size: var(--type-title-size) !important;
+  margin: 0 !important;
+}
+
+/* Dark mode harmony for legacy aptamer widgets */
+html[data-theme="dark"] .rc-main :is(
+  .chart-wrapper,
+  .analysis-wrapper,
+  .data-table-section,
+  .filter-controls,
+  .summary-card,
+  .bento-card,
+  .result-card,
+  .table-container,
+  .sequence,
+  .collapsible-container,
+  .modal-content
+) {
+  background: var(--surface) !important;
+  color: var(--textPrimary) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .rc-main table td,
+html[data-theme="dark"] .rc-main table th,
+html[data-theme="dark"] .rc-main .table td,
+html[data-theme="dark"] .rc-main .table th {
+  color: var(--textPrimary) !important;
+}
+
+html[data-theme="dark"] .rc-main [style*="color:#520049" i],
+html[data-theme="dark"] .rc-main [style*="color: #520049" i],
+html[data-theme="dark"] .rc-main [style*="color:#333" i],
+html[data-theme="dark"] .rc-main [style*="color: #333" i] {
+  color: var(--textPrimary) !important;
+}
+
+html[data-theme="dark"] .rc-main .section-title,
+html[data-theme="dark"] .rc-main .header_box {
+  color: var(--primary) !important;
+}
+
+/* Eye icon for Busuanzi counter in footer */
+.rc-i-eye {
+  --rc-icon: url("../images/ui/bootstrap-icons/eye.svg");
+  width: 14px;
+  height: 14px;
+}

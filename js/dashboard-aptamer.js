@@ -187,9 +187,9 @@ TableModule.updateDataTable = function() {
         const seqNameCell = document.createElement('td');
         let seqNameHTML = item['Named'] || '';
         if (seqNameHTML) {
-            // 构造到sequences页面的链接，使用Named作为搜索查询
             const searchQuery = encodeURIComponent(seqNameHTML);
-            seqNameHTML = `<a href="/sequences/?search=${searchQuery}" target="_blank">${seqNameHTML}</a>`;
+            const seqHref = window.rcResolveUrl ? window.rcResolveUrl(`/sequences/?search=${searchQuery}`) : `/sequences/?search=${searchQuery}`;
+            seqNameHTML = `<a href="${seqHref}" target="_blank">${seqNameHTML}</a>`;
         }
         seqNameCell.innerHTML = seqNameHTML;
         row.appendChild(seqNameCell);
@@ -219,11 +219,7 @@ TableModule.updateDataTable = function() {
         
         // 如果有链接且aptamer名称不为空，创建超链接
         if (item.Linker && item.Linker.trim() !== '' && item.Linker !== 'null' && aptamerNameHTML) {
-            // 确保链接以斜杠开头
-            let linkerUrl = item.Linker;
-            if (!linkerUrl.startsWith('/') ) {
-                linkerUrl = '/' + linkerUrl;
-            }
+            const linkerUrl = window.rcResolveUrl ? window.rcResolveUrl(item.Linker) : item.Linker;
             aptamerNameHTML = `<a href="${linkerUrl}" target="_blank">${aptamerNameHTML}</a>`;
         }
         aptamerNameCell.innerHTML = aptamerNameHTML;

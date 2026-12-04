@@ -60,7 +60,7 @@
                 
                 // 确保站内链接字段存在
                 if (d.AptamerLinker) {
-                    d.internal_url = d.AptamerLinker;
+                    d.internal_url = window.rcResolveUrl ? window.rcResolveUrl(d.AptamerLinker) : d.AptamerLinker;
                 }
                 if (!d.internal_url) {
                     // 如果没有提供内部链接，创建一个基于Name的默认链接

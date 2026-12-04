@@ -32,6 +32,14 @@ class AdvancedSearchModule {
             await this.loadData();
             this.setupEventListeners();
             this.setupFilters();
+            const urlQuery = new URLSearchParams(window.location.search).get('q');
+            const inputEl = document.getElementById('mainSearchInput');
+            if (urlQuery && inputEl) {
+                inputEl.value = urlQuery;
+                const clearBtn = document.getElementById('clearSearch');
+                if (clearBtn) clearBtn.classList.add('visible');
+                this.performSearch(urlQuery);
+            }
             console.log('Advanced Search Module initialized');
         } catch (error) {
             console.error('Failed to initialize advanced search:', error);
@@ -157,7 +165,10 @@ class AdvancedSearchModule {
             
             // Also load sequences_cleaned.json data and merge into searchData
             try {
-                const seqRes = await fetch('/apidata/sequences_cleaned.json');
+                const seqUrl = window.rcResolveUrl
+                    ? window.rcResolveUrl('/apidata/sequences_cleaned.json')
+                    : `${window.DASHBOARD_CONFIG?.baseurl || ''}/apidata/sequences_cleaned.json`;
+                const seqRes = await fetch(seqUrl);
                 if (seqRes.ok) {
                     const seqJson = await seqRes.json();
                     if (seqJson && Array.isArray(seqJson.Sheet1) && typeof SearchUtils.transformSequenceRecord === 'function') {
@@ -269,7 +280,17 @@ class AdvancedSearchModule {
 
         }
 
+        const advForm = document.getElementById('rcAdvSearchForm');
+        if (advForm && searchInput) {
+            advForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                clearTimeout(this.searchTimeout);
+                this.performSearch(searchInput.value.trim());
+            });
+        }
+
         if (clearBtn) {
+            clearBtn.hidden = false;
             clearBtn.addEventListener('click', () => {
                 searchInput.value = '';
                 clearBtn.classList.remove('visible');
@@ -320,98 +341,22 @@ class AdvancedSearchModule {
         const searchCard = document.querySelector('.search-card');
         const filterCard = document.querySelector('.filter-card');
         const resultsCard = document.querySelector('.results-card');
-        const filterHeader = document.querySelector('.filter-card .filter-header');
-
-        let lastScrollTop = 0;
-        let isScrolling = false;
-        let scrollTimeout;
-        let isSliding = false;
-
-        function updateStickyState() {
-            const isFilterOpen = !filtersContent.classList.contains('collapsed');
-            
-            // Focus状态检查已移除，不再添加sticky类
-            if (false) {
-                searchCard.classList.add('sticky');
-                if (isFilterOpen) {
-                    filterCard.classList.add('sticky');
-                    resultsCard.classList.add('sticky');
-                }
-            } else {
-                searchCard.classList.remove('sticky');
-                filterCard.classList.remove('sticky');
-                resultsCard.classList.remove('sticky');
-            }
-        }
-
-        function handleScroll() {
-            if (!isScrolling) {
-                isScrolling = true;
-                requestAnimationFrame(() => {
-                    const st = window.pageYOffset || document.documentElement.scrollTop;
-                    const searchCardRect = searchCard.getBoundingClientRect();
-                    const filterCardRect = filterCard.getBoundingClientRect();
-                    
-                    // 以前的 slide-left 动画已移除，避免刷新后上滑出现侧滑效果
-                    
-                    // 当回到顶部时
-                    if (st < lastScrollTop && st < 100) {
-                        searchCard.classList.remove('sticky');
-                        filterCard.classList.remove('sticky');
-                        resultsCard.classList.remove('sticky');
-                    }
-                    // 正常滚动时的吸顶效果
-                    else if (st > lastScrollTop && searchCardRect.top < 0) {
-                        searchCard.classList.add('sticky');
-                        if (!filtersContent.classList.contains('collapsed')) {
-                            filterCard.classList.add('sticky');
-                            resultsCard.classList.add('sticky');
-                        }
-                    }
-                    
-                    lastScrollTop = st <= 0 ? 0 : st;
-                    isScrolling = false;
-                });
-            }
-        }
 
         if (toggleBtn && filtersContent) {
             toggleBtn.addEventListener('click', () => {
-                // 添加水润效果
-                filterCard.classList.add('water-ripple');
-                setTimeout(() => {
-                    filterCard.classList.remove('water-ripple');
-                }, 1200);
-
                 filtersContent.classList.toggle('collapsed');
+                const expanded = !filtersContent.classList.contains('collapsed');
+                toggleBtn.setAttribute('aria-expanded', String(expanded));
+                const label = toggleBtn.querySelector('.rc-adv-toggle-label');
+                if (label) label.textContent = expanded ? 'Hide filters' : 'Show filters';
                 const icon = toggleBtn.querySelector('i');
-                icon.classList.toggle('fa-chevron-down');
-                icon.classList.toggle('fa-chevron-up');
-                
-                updateStickyState();
+                if (icon) {
+                    icon.classList.toggle('fa-chevron-down', !expanded);
+                    icon.classList.toggle('fa-chevron-up', expanded);
+                }
             });
         }
 
-        if (searchInput && searchCard) {
-            searchInput.addEventListener('focus', () => {
-                searchCard.classList.add('focused');
-                searchCard.classList.add('water-ripple');
-                setTimeout(() => {
-                    searchCard.classList.remove('water-ripple');
-                }, 1200);
-                updateStickyState();
-            });
-
-            searchInput.addEventListener('blur', () => {
-                searchCard.classList.remove('focused');
-                updateStickyState();
-            });
-        }
-
-        // 监听滚动事件（passive，提高性能）
-        window.addEventListener('scroll', handleScroll, { passive: true });
-
-        // 其他事件监听器保持不变
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
                 this.resetFilters();
@@ -947,7 +892,7 @@ class AdvancedSearchModule {
                 <div class="result-item-list ${item.result_type === 'sequence' ? 'result-sequence' : 'result-page'}">
                 <div class="result-header">
                     <h3 class="result-title">
-                            <a href="${item.url}" target="_blank">${SearchUtils.highlightKeywords(item.title || 'Unknown Title', currentQuery)}</a>
+                            <a href="${window.rcResolveUrl ? window.rcResolveUrl(item.url) : item.url}" target="_blank">${SearchUtils.highlightKeywords(item.title || 'Unknown Title', currentQuery)}</a>
                     </h3>
                     <div class="result-tags">
                             ${tags.join('')}
@@ -1026,7 +971,7 @@ class AdvancedSearchModule {
                             return `
                             <tr class="${typeClass}">
                                 <td class="table-name">
-                                    <a href="${item.url}" target="_blank" class="data-table-link">
+                                    <a href="${window.rcResolveUrl ? window.rcResolveUrl(item.url) : item.url}" target="_blank" class="data-table-link">
                                         ${this.truncateText(item.title || 'Unknown', 40)}
                                     </a>
                                     ${multiBadge}

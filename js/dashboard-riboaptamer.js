@@ -109,7 +109,8 @@
                     // 链接处理
                     let nameHTML = name;
                     if (item.Linker && item.Linker.trim() !== '') {
-                        nameHTML = `<a href="${item.Linker}" target="_blank">${name}</a>`;
+                        const linkerUrl = window.rcResolveUrl ? window.rcResolveUrl(item.Linker) : item.Linker;
+                        nameHTML = `<a href="${linkerUrl}" target="_blank">${name}</a>`;
                     }
                     
                     // 序列显示处理
