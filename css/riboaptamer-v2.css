@@ -11,9 +11,23 @@ body.rc-foldbridge {
   color: var(--textPrimary) !important;
 }
 
-.rc-foldbridge :is(h1, h2, h3, h4, h5, h6, p, li, td, th, a, button, input, select, textarea, label, span, div):not(.fas):not(.far):not(.fab):not([class*="fa-"]):not(code):not(pre):not(.sequence):not(.sequence-text) {
+.rc-foldbridge :is(h1, h2, h3, h4, h5, h6, p, li, td, th, a, button, input, select, textarea, label, span, div):not(.fas):not(.far):not(.fab):not([class*="fa-"]):not(code):not(pre):not(.sequence):not(.sequence-text):not(.rc-kicker) {
   font-family: var(--fontFamily);
   letter-spacing: normal;
+}
+
+.rc-foldbridge .rc-kicker {
+  font-family: var(--fontFamily);
+  letter-spacing: .08em;
+}
+
+.rc-foldbridge .rc-switch strong {
+  letter-spacing: -.02em;
+}
+
+.rc-foldbridge .rc-route-nav a,
+.rc-foldbridge .rc-route-nav .rc-nav-trigger {
+  letter-spacing: -.01em;
 }
 
 .rc-foldbridge h1 { font-size: var(--type-title-size); line-height: 1.2; }

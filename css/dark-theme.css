@@ -1,0 +1,1694 @@
+/* ==========================================================================
+   Ribocentre-aptamer Dark Theme Overhaul
+   Matches shared RNA Centre dark-mode spec (neutral slate + violet accent).
+   Scoped strictly under html[data-theme="dark"] so light mode is untouched.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Shared RNA Centre dark palette tokens */
+  --dm-bg: #0d1117;
+  --dm-band: #11161d;
+  --dm-surface: #161b22;
+  --dm-surface-2: #1c2330;
+  --dm-border: rgba(255, 255, 255, 0.10);
+  --dm-border-strong: rgba(255, 255, 255, 0.18);
+  --dm-text: #ffffff;
+  --dm-text-2: #ffffff;
+  --dm-text-3: #ffffff;
+
+  /* Ribocentre-aptamer violet accent */
+  --dm-accent: #d2a8ff;
+  --dm-accent-strong: #e2c5ff;
+  --dm-accent-soft: rgba(210, 168, 255, 0.14);
+  --dm-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Override FoldBridge & legacy custom properties */
+  --background: var(--dm-bg);
+  --backgroundStrong: var(--dm-band);
+  --surface: var(--dm-surface);
+  --surfaceAlt: var(--dm-surface-2);
+  --surfaceMuted: var(--dm-surface-2);
+  --primary: var(--dm-accent);
+  --primaryHover: var(--dm-accent-strong);
+  --primarySoft: var(--dm-accent-soft);
+  --accent: var(--dm-accent);
+  --accentSoft: var(--dm-accent-soft);
+  --border: var(--dm-border);
+  --borderSubtle: var(--dm-border);
+  --textPrimary: var(--dm-text);
+  --textSecondary: var(--dm-text-2);
+  --textMuted: var(--dm-text-3);
+  --textAccent: var(--dm-accent);
+  --onPrimary: #0d1117;
+  --shadow: var(--dm-shadow);
+  --shadowSoft: var(--dm-shadow);
+  --panel-card-bg: var(--dm-surface);
+  --panel-card-border: 1px solid var(--dm-border);
+  --panel-card-shadow: var(--dm-shadow);
+
+  --rc-table-head: var(--dm-surface-2);
+  --rc-table-stripe: rgba(255, 255, 255, 0.02);
+  --rc-table-hover: rgba(255, 255, 255, 0.05);
+  --rc-table-line: var(--dm-border);
+  --rc-control-bg: var(--dm-surface-2);
+  --rc-footer-bg: var(--dm-band);
+
+  /* Legacy page stylesheet variables */
+  --primary-color: var(--dm-accent);
+  --secondary-color: var(--dm-surface-2);
+  --text-color: var(--dm-text);
+  --article-primary: var(--dm-accent);
+  --article-secondary: var(--dm-surface-2);
+  --article-text: var(--dm-text);
+}
+
+/* --------------------------------------------------------------------------
+   Base Document, Skip Link & Typography
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] body.rc-foldbridge {
+  background: var(--dm-bg) !important;
+  background-image: none !important;
+  color: var(--dm-text) !important;
+  --rc-active-background: var(--dm-accent-soft);
+  --rc-card-background: var(--dm-surface);
+}
+
+html[data-theme="dark"] .rc-skip {
+  background: var(--dm-surface) !important;
+  color: var(--dm-accent) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-foldbridge h1,
+html[data-theme="dark"] .rc-foldbridge h2,
+html[data-theme="dark"] .rc-foldbridge h3,
+html[data-theme="dark"] .rc-foldbridge h4,
+html[data-theme="dark"] .rc-foldbridge h5,
+html[data-theme="dark"] .rc-foldbridge h6 {
+  color: var(--dm-text);
+}
+
+html[data-theme="dark"] .rc-foldbridge p,
+html[data-theme="dark"] .rc-main li,
+html[data-theme="dark"] .rc-main dt,
+html[data-theme="dark"] .rc-main dd {
+  color: var(--dm-text);
+}
+
+html[data-theme="dark"] .rc-foldbridge small,
+html[data-theme="dark"] .rc-foldbridge figcaption,
+html[data-theme="dark"] .rc-foldbridge .post-meta,
+html[data-theme="dark"] .rc-foldbridge .meta {
+  color: var(--dm-text-2);
+}
+
+html[data-theme="dark"] .rc-foldbridge a {
+  color: var(--dm-accent);
+}
+
+html[data-theme="dark"] .rc-foldbridge a:hover {
+  color: var(--dm-accent-strong);
+}
+
+html[data-theme="dark"] .rc-foldbridge :focus-visible {
+  outline: 2px solid var(--dm-accent);
+  outline-offset: 2px;
+}
+
+/* Inline dark text/color attribute neutralization */
+html[data-theme="dark"] .rc-main :is(
+  [style*="color:#520049" i],
+  [style*="color: #520049" i],
+  [style*="color:#7a0070" i],
+  [style*="color: #7a0070" i]
+) {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main h1[style*="color:#520049" i],
+html[data-theme="dark"] .rc-main h1[style*="color: #520049" i],
+html[data-theme="dark"] .rc-main h2[style*="color:#520049" i],
+html[data-theme="dark"] .rc-main h2[style*="color: #520049" i] {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main :is(
+  font[color="black" i],
+  [style*="color:black" i],
+  [style*="color: black" i],
+  [style*="color:#000" i],
+  [style*="color: #000" i],
+  [style*="color:#333" i],
+  [style*="color: #333" i],
+  [style*="color:#1a1a1a" i],
+  [style*="color: #1a1a1a" i],
+  [style*="color:#2c3e50" i],
+  [style*="color: #2c3e50" i]
+) {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main :is(
+  [style*="color:#555" i],
+  [style*="color: #555" i],
+  [style*="color:#666" i],
+  [style*="color: #666" i],
+  [style*="color:#6c757d" i],
+  [style*="color: #6c757d" i],
+  [style*="color:#777" i],
+  [style*="color: #777" i]
+) {
+  color: var(--dm-text-2) !important;
+}
+
+/* Drop-caps & superscripts/subscripts */
+html[data-theme="dark"] .rc-main .content-section p::first-letter,
+html[data-theme="dark"] .rc-main .post-content p::first-letter,
+html[data-theme="dark"] .rc-main .fluor-body-section p::first-letter,
+html[data-theme="dark"] body[data-page="aptamer"] .rc-main p::first-letter {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main sup {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main sup a {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main sub {
+  color: var(--dm-text-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Global Top Bar & Site Header
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-global-nav {
+  background: #090c10;
+  border-bottom: 1px solid var(--dm-border);
+}
+
+html[data-theme="dark"] .rc-global-nav a {
+  color: var(--dm-text-2);
+}
+
+html[data-theme="dark"] .rc-global-nav a:hover {
+  background: var(--dm-surface-2);
+  color: var(--dm-text);
+}
+
+html[data-theme="dark"] .rc-global-nav a:hover img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .rc-global-nav a:last-child:hover img {
+  filter: none;
+}
+
+html[data-theme="dark"] .rc-header {
+  background: var(--dm-bg) !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-header .rc-kicker {
+  color: var(--dm-text-3) !important;
+}
+
+html[data-theme="dark"] .rc-switch {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border) !important;
+  color: var(--dm-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-switch strong {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-switch span {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-switch:hover {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border-strong) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .rc-switch.active {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-switch.active strong {
+  color: var(--dm-accent-strong) !important;
+}
+
+/* Header Theme Toggle & Global Search */
+html[data-theme="dark"] .rc-theme-toggle,
+html[data-theme="dark"] .rc-search {
+  color-scheme: dark !important;
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-theme-toggle:hover {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+html[data-theme="dark"] .rc-search:focus-within {
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 2px var(--dm-accent-soft) !important;
+}
+
+html[data-theme="dark"] .rc-search input {
+  color: var(--dm-text) !important;
+  background: transparent !important;
+}
+
+html[data-theme="dark"] .rc-search input::placeholder {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] .rc-search button {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-search button:hover {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-menu-trigger {
+  background: var(--dm-surface) !important;
+  border-color: var(--dm-border-strong) !important;
+  color: var(--dm-text) !important;
+}
+
+/* Route Nav & Dropdowns */
+html[data-theme="dark"] .rc-route-nav > a,
+html[data-theme="dark"] .rc-route-nav .rc-nav-trigger {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-route-nav > a:hover,
+html[data-theme="dark"] .rc-route-nav > a[aria-current="page"],
+html[data-theme="dark"] .rc-route-nav .rc-nav-trigger:hover,
+html[data-theme="dark"] .rc-route-nav .rc-nav-trigger[data-active="true"],
+html[data-theme="dark"] .rc-route-nav .rc-nav-group[data-open="true"] .rc-nav-trigger {
+  background: var(--dm-accent-soft) !important;
+  border-color: rgba(210, 168, 255, 0.35) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+html[data-theme="dark"] .rc-nav-menu {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .rc-nav-menu a {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-nav-menu a:hover,
+html[data-theme="dark"] .rc-nav-menu a[aria-current="page"] {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Home Portal Bands (/)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] body.rc-foldbridge.rc-home {
+  --rc-home-rule: var(--dm-border);
+  --rc-band-tint: var(--dm-band);
+  --rc-page-bg: var(--dm-bg);
+  background: var(--dm-bg) !important;
+}
+
+html[data-theme="dark"] .rc-band-white {
+  background: var(--dm-bg) !important;
+}
+
+html[data-theme="dark"] .rc-band-tint {
+  background: var(--dm-band) !important;
+  border-top-color: var(--dm-border) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-band-hero {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(720px 360px at 88% 12%, rgba(210, 168, 255, 0.18), transparent 65%),
+    linear-gradient(128deg, #160a21 0%, #2b113c 54%, #3d1852 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  border-bottom: 1px solid var(--dm-border);
+}
+
+html[data-theme="dark"] .rc-band-hero h2,
+html[data-theme="dark"] .rc-band-hero .rc-hero-lead,
+html[data-theme="dark"] .rc-band-hero .rc-hero-metrics,
+html[data-theme="dark"] .rc-band-hero .rc-hero-metrics strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .rc-hero-search {
+  background: var(--dm-bg) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] .rc-hero-search:focus-within {
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 3px var(--dm-accent-soft), 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] .rc-hero-search-icon {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search input[type="search"] {
+  background: transparent !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search input[type="search"]::placeholder {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search button.rc-hero-submit {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+  border: 0 !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search button.rc-hero-submit:hover {
+  background: var(--dm-accent-strong) !important;
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .rc-hero-suggest {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .rc-suggest-item {
+  color: var(--dm-text) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-suggest-item:hover,
+html[data-theme="dark"] .rc-suggest-item:focus-visible {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-suggest-main strong {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-suggest-main span,
+html[data-theme="dark"] .rc-suggest-meta {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-suggest-footer {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-examples button.rc-hero-chip {
+  background: rgba(22, 27, 34, 0.55) !important;
+  border-color: rgba(210, 168, 255, 0.35) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-examples button.rc-hero-chip:hover {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+/* Band 2: Aptamer Overview Atlas */
+html[data-theme="dark"] .rc-section-sub {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-section-more {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-section-more:hover {
+  color: var(--dm-accent-strong) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-stage {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-figure {
+  background: var(--dm-surface) !important;
+  padding: 14px !important;
+}
+
+/* White plate for overview scientific figures */
+html[data-theme="dark"] .rc-portal .rc-atlas-figure img {
+  background: #ffffff !important;
+  padding: 10px !important;
+  border-radius: 10px !important;
+}
+
+html[data-theme="dark"] .rc-atlas-caption {
+  background: var(--dm-surface-2) !important;
+  border-top: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-badge {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-caption h3 {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-caption p {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-open {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-item {
+  background: var(--dm-surface) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-item:hover {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active,
+html[data-theme="dark"] .rc-atlas-item:has(.rc-atlas-select[aria-selected="true"]) {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: inset 4px 0 0 var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-num {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active .rc-atlas-num,
+html[data-theme="dark"] .rc-atlas-item:has(.rc-atlas-select[aria-selected="true"]) .rc-atlas-num {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .rc-atlas-meta strong {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-meta span {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-atlas-item:hover .rc-atlas-meta strong,
+html[data-theme="dark"] .rc-atlas-item:has(.rc-atlas-select[aria-selected="true"]) .rc-atlas-meta strong {
+  color: var(--dm-accent-strong) !important;
+}
+
+/* Band 3 & Band 5: Resources, About, Cite & News */
+html[data-theme="dark"] .rc-resource-item,
+html[data-theme="dark"] .rc-cite-box,
+html[data-theme="dark"] .rc-news-box {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-resource-item:hover {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-res-icon {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-res-top strong {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-res-top span,
+html[data-theme="dark"] .rc-res-copy p,
+html[data-theme="dark"] .rc-about-copy p,
+html[data-theme="dark"] .rc-about-features li,
+html[data-theme="dark"] .rc-cite-authors,
+html[data-theme="dark"] .rc-cite-meta,
+html[data-theme="dark"] .rc-news-text,
+html[data-theme="dark"] .rc-news-text p {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-about-term,
+html[data-theme="dark"] .rc-about-features li strong {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-news-date {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite {
+  background: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite:hover {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+html[data-theme="dark"] .rc-support-row {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-support-row span {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-support-row strong,
+html[data-theme="dark"] .rc-support-arrow {
+  color: var(--dm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Subpage Shell & Sticky Left TOC
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-foldbridge:not(.rc-home) .rc-content-row {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .rc-doc-toc {
+  border-right-color: var(--dm-border) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-doc-toc .rc-toc-title {
+  color: var(--dm-text-3) !important;
+}
+
+html[data-theme="dark"] .rc-doc-toc a,
+html[data-theme="dark"] .rc-toc-link {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-doc-toc a:hover,
+html[data-theme="dark"] .rc-toc-link:hover,
+html[data-theme="dark"] .rc-toc-link[aria-current="location"],
+html[data-theme="dark"] .rc-toc-link.is-active {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-doc-toc button.rc-toc-toggle {
+  background: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-doc-toc button.rc-toc-toggle:hover {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .post-header {
+  border-bottom-color: var(--dm-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Data Statistics Dashboard (Home, Aptamers, Fluorescence, Structures)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .dashboard-section,
+html[data-theme="dark"] .rc-main .amir-container {
+  background: transparent !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .chart-wrapper,
+html[data-theme="dark"] .rc-main .analysis-wrapper,
+html[data-theme="dark"] .rc-main .data-table-section,
+html[data-theme="dark"] .rc-main .filter-controls {
+  background: var(--dm-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .chart-header {
+  background: var(--dm-surface-2) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .chart-title,
+html[data-theme="dark"] .rc-main .filter-title {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .chart-info {
+  background: var(--dm-bg) !important;
+  color: var(--dm-text-2) !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main .chart-content,
+html[data-theme="dark"] .rc-main .table-container {
+  background: var(--dm-surface) !important;
+}
+
+html[data-theme="dark"] .rc-main .chart-description p {
+  color: var(--dm-text-2) !important;
+}
+
+/* KPI stat cards (/structures/) */
+html[data-theme="dark"] .rc-main .stat-card {
+  background: var(--dm-surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .stat-number {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .stat-label {
+  color: var(--dm-text-2) !important;
+}
+
+/* Dashboard Summary Cards */
+html[data-theme="dark"] .rc-main .summary-card {
+  background: var(--dm-surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .summary-label,
+html[data-theme="dark"] .rc-main .summary-unit {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .summary-count,
+html[data-theme="dark"] .rc-main .summary-percentage {
+  color: var(--dm-accent) !important;
+}
+
+/* Filter bar controls & tags */
+html[data-theme="dark"] .rc-main .filter-btn.reset-btn {
+  background: transparent !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-btn.reset-btn:hover {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-btn.export-btn {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+  border: 1px solid var(--dm-accent) !important;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .rc-main .filter-btn.export-btn:hover {
+  background: var(--dm-accent-strong) !important;
+  border-color: var(--dm-accent-strong) !important;
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-tag {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-tag .legend-color {
+  border-color: var(--dm-surface) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-tag-level {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-tag-remove {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .filter-tag-remove:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .node-state-indicator {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+  border: 1px solid rgba(210, 168, 255, 0.35) !important;
+}
+
+html[data-theme="dark"] .rc-main .node-state-indicator:empty {
+  display: none !important;
+}
+
+/* Tooltips */
+html[data-theme="dark"] .amir-tooltip {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .amir-tooltip .seq-info {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .amir-tooltip .seq-copy-tip {
+  color: var(--dm-text-3) !important;
+}
+
+html[data-theme="dark"] .amir-tooltip .sequence-display {
+  background: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .amir-tooltip .tooltip-arrow {
+  border-top-color: var(--dm-surface-2) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tables (Dashboard, Publications, Sequences, Applications, Fluorescence, Posts)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .table-responsive,
+html[data-theme="dark"] .rc-main .rc-table-scroll,
+html[data-theme="dark"] .rc-main .rc-dt-table-wrap,
+html[data-theme="dark"] .rc-main .data-table-section > div {
+  background: var(--dm-surface) !important;
+  border-color: var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main table:not(.aptamer-table),
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table),
+html[data-theme="dark"] .rc-main .table-style,
+html[data-theme="dark"] .rc-main .table-style1,
+html[data-theme="dark"] .rc-main .table.article-table,
+html[data-theme="dark"] .rc-main #dataTable,
+html[data-theme="dark"] .rc-main #pubTable,
+html[data-theme="dark"] .rc-main #seqTable,
+html[data-theme="dark"] .rc-main #fluorPairsTable {
+  background: var(--dm-surface) !important;
+  background-color: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) th,
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) th,
+html[data-theme="dark"] .rc-main .table-style th,
+html[data-theme="dark"] .rc-main .table-style1 th,
+html[data-theme="dark"] .rc-main .table.article-table th,
+html[data-theme="dark"] .rc-main #dataTable th,
+html[data-theme="dark"] .rc-main #pubTable th,
+html[data-theme="dark"] .rc-main #seqTable th,
+html[data-theme="dark"] .rc-main #fluorPairsTable th {
+  background: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-2) !important;
+  background-image: none !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) tbody tr,
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) tbody tr,
+html[data-theme="dark"] .rc-main .table-style tbody tr,
+html[data-theme="dark"] .rc-main .table-striped tbody tr,
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) td,
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) td,
+html[data-theme="dark"] .rc-main .table-style td,
+html[data-theme="dark"] .rc-main .table-style1 td,
+html[data-theme="dark"] .rc-main .table.article-table td,
+html[data-theme="dark"] .rc-main #dataTable td,
+html[data-theme="dark"] .rc-main #pubTable td,
+html[data-theme="dark"] .rc-main #seqTable td,
+html[data-theme="dark"] .rc-main #fluorPairsTable td {
+  background: var(--dm-surface) !important;
+  background-color: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) tbody tr:nth-child(even),
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) tbody tr:nth-child(even) td,
+html[data-theme="dark"] .rc-main .table-striped tbody tr:nth-of-type(even),
+html[data-theme="dark"] .rc-main .table-striped tbody tr:nth-of-type(even) td {
+  background: #1a2029 !important;
+  background-color: #1a2029 !important;
+}
+
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) tbody tr:hover,
+html[data-theme="dark"] .rc-main table:not(.aptamer-table) tbody tr:hover td,
+html[data-theme="dark"] .rc-main .table-hover tbody tr:hover,
+html[data-theme="dark"] .rc-main .table-hover tbody tr:hover td {
+  background: #212936 !important;
+  background-color: #212936 !important;
+}
+
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) td a,
+html[data-theme="dark"] .rc-main .table-style td a,
+html[data-theme="dark"] .rc-main .data-table-section .table a,
+html[data-theme="dark"] .rc-main .data-table-section .table a:visited,
+html[data-theme="dark"] .rc-main .data-table-section .table a:active,
+html[data-theme="dark"] .rc-main .data-table-section .table td:nth-child(2) a,
+html[data-theme="dark"] .rc-main .data-table-section .table td:nth-child(4) a,
+html[data-theme="dark"] body[data-page="structure"] .rc-main .data-table-section .table td:nth-child(8) a {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) td a:hover,
+html[data-theme="dark"] .rc-main .table-style td a:hover,
+html[data-theme="dark"] .rc-main .data-table-section .table a:hover,
+html[data-theme="dark"] .rc-main .data-table-section .table td:nth-child(2) a:hover,
+html[data-theme="dark"] .rc-main .data-table-section .table td:nth-child(4) a:hover,
+html[data-theme="dark"] body[data-page="structure"] .rc-main .data-table-section .table td:nth-child(8) a:hover {
+  color: var(--dm-accent-strong) !important;
+  background-color: var(--dm-accent-soft) !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) sup,
+html[data-theme="dark"] .rc-main .table:not(.aptamer-table) sub {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main tr.highlighted,
+html[data-theme="dark"] .rc-main td.highlighted:not(.aptamer-cell) {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+}
+
+/* Sort indicators & expand buttons */
+html[data-theme="dark"] .rc-main .sort-indicator {
+  color: var(--dm-text-2) !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .sort-indicator.active {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .expand-btn {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-accent) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .expand-btn:hover {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+  border-color: var(--dm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Aptamer Squared Table Panel (/Ribocentre-aptamer/)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .stat-panel {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .stat-header {
+  background: var(--dm-surface-2) !important;
+  background-image: none !important;
+  color: var(--dm-text) !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main .stat-header:hover {
+  background: var(--dm-accent-soft) !important;
+}
+
+html[data-theme="dark"] .rc-main .stat-header span {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main #statsContent {
+  background: var(--dm-surface) !important;
+  border-top: 1px solid var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-table-container {
+  background: var(--dm-bg) !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-table {
+  background: transparent !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-table-description {
+  background: var(--dm-surface-2) !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-left: 4px solid var(--dm-accent) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-legend .legend-item {
+  background: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-legend .legend-item:hover,
+html[data-theme="dark"] .rc-main .aptamer-legend .legend-item.active {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-legend .legend-color {
+  border-color: var(--dm-surface) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-legend .legend-label {
+  color: var(--dm-text) !important;
+}
+
+/* Pastel category tiles: dark ink gives crisp 8:1-14:1 contrast */
+html[data-theme="dark"] .rc-main .aptamer-table .aptamer-cell,
+html[data-theme="dark"] .rc-main .aptamer-table .aptamer-cell a {
+  color: #0d1117 !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-table .aptamer-cell.highlighted {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .aptamer-table .aptamer-cell.highlighted a {
+  color: var(--dm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Fluorescence Page (/fluorescence/)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .hero-section {
+  background: var(--dm-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 16px;
+  padding: 28px 24px 20px !important;
+}
+
+html[data-theme="dark"] .rc-main .hero-section h1 {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .overview-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 0 auto !important;
+}
+
+html[data-theme="dark"] .rc-main .overview-summary {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .overview-text,
+html[data-theme="dark"] .rc-main .overview-text h3,
+html[data-theme="dark"] .rc-main .overview-text .description,
+html[data-theme="dark"] .rc-main .features li {
+  color: var(--dm-text) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main .features li strong {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .features li:before {
+  color: #7ee2a8 !important;
+}
+
+html[data-theme="dark"] .rc-main .carousel-container,
+html[data-theme="dark"] .rc-main .carousel {
+  background: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+/* White plate behind fluorescence schematic SVGs in carousel */
+html[data-theme="dark"] .rc-main .carousel-slide {
+  background: #ffffff !important;
+}
+
+html[data-theme="dark"] .rc-main .slide-overlay {
+  background: linear-gradient(to top, rgba(13, 17, 23, 0.92), rgba(13, 17, 23, 0.55) 65%, transparent) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .rc-main .slide-overlay h3,
+html[data-theme="dark"] .rc-main .slide-overlay p {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .rc-main .carousel-prev,
+html[data-theme="dark"] .rc-main .carousel-next {
+  background: rgba(13, 17, 23, 0.78) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .carousel-prev:hover,
+html[data-theme="dark"] .rc-main .carousel-next:hover {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+}
+
+/* Quick Search band on /fluorescence/ */
+html[data-theme="dark"] .rc-main .homepage-search-section {
+  background: linear-gradient(135deg, #160e21 0%, #241536 100%) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 16px;
+  padding: 48px 24px !important;
+  margin-bottom: 28px !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-title {
+  color: var(--dm-text) !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-subtitle {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-box {
+  background: var(--dm-bg) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-input {
+  background: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-input::placeholder {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-category {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-accent) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .homepage-search-category:hover {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+html[data-theme="dark"] .search-results-container {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+html[data-theme="dark"] .search-results-header {
+  background: var(--dm-surface-2) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .search-results-count,
+html[data-theme="dark"] .search-result-description,
+html[data-theme="dark"] .search-no-results {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .search-result-item {
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .search-result-item:hover {
+  background: var(--dm-surface-2) !important;
+}
+
+html[data-theme="dark"] .search-result-title {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .keyword-highlight {
+  background-color: var(--dm-accent-soft) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Content Sections, Banners, Lists, Timelines, References
+   (Applications, Fluorescence, Helps, Detail Posts)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .content-section,
+html[data-theme="dark"] .rc-main .fluor-body-section {
+  background: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .section-title,
+html[data-theme="dark"] .rc-main .post-title,
+html[data-theme="dark"] .rc-main .subsection-title,
+html[data-theme="dark"] .rc-main .fluor-body-section h2,
+html[data-theme="dark"] .rc-main .fluor-body-section h3,
+html[data-theme="dark"] .rc-main .fluor-body-section h4 {
+  color: var(--dm-text) !important;
+  border-bottom-color: var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .header_box {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-accent) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-left: 4px solid var(--dm-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .blowheader_box,
+html[data-theme="dark"] .rc-main .fluor-body-section .blowheader_box {
+  background: var(--dm-surface-2) !important;
+  background-image: none !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-left: 4px solid var(--dm-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .blowheader_box::before {
+  border-left-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .blowheader_box::after {
+  display: none !important;
+}
+
+/* Applications purple-list cards */
+html[data-theme="dark"] .rc-main .purple-list li {
+  background: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-2) !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-left: 4px solid var(--dm-accent) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html[data-theme="dark"] .rc-main .purple-list li b {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--dm-accent) !important;
+  animation: none !important;
+}
+
+html[data-theme="dark"] .rc-main .purple-list li p {
+  color: var(--dm-text) !important;
+}
+
+/* Aptamer detail Timeline */
+html[data-theme="dark"] .rc-main .timeline {
+  background: transparent !important;
+}
+
+html[data-theme="dark"] .rc-main .timeline::before {
+  background: linear-gradient(to bottom, var(--dm-accent), rgba(210, 168, 255, 0.2)) !important;
+}
+
+html[data-theme="dark"] .rc-main .entry::before {
+  background: var(--dm-accent) !important;
+  border-color: var(--dm-surface) !important;
+  box-shadow: 0 0 0 2px var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .entry .title h3,
+html[data-theme="dark"] .rc-main .entry .title h3 a {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .entry .body {
+  background: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-left: 4px solid var(--dm-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .entry .body::before {
+  border-right-color: var(--dm-surface-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .entry .body p {
+  color: var(--dm-text) !important;
+}
+
+/* References sections */
+html[data-theme="dark"] .rc-main div.content-section a[id^="ref"]:nth-of-type(odd),
+html[data-theme="dark"] .rc-main a[id^="ref"]:nth-of-type(odd),
+html[data-theme="dark"] .rc-main .fluor-body-section .reference-list a[id^="ref"]:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main div.content-section a[id^="ref"],
+html[data-theme="dark"] .rc-main #referencesSection a {
+  color: var(--dm-accent) !important;
+  border-bottom-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main #referencesSection a[id^="ref"]:target {
+  background-color: var(--dm-accent-soft) !important;
+}
+
+/* Code, Pre, Sequences & Info Boxes */
+html[data-theme="dark"] .rc-main code {
+  background: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-2) !important;
+  color: var(--dm-accent-strong) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+html[data-theme="dark"] .rc-main pre {
+  background: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main pre code {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .sequence {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+  border-left: 4px solid var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .base-A { color: #ff7b72 !important; }
+html[data-theme="dark"] .rc-main .base-U { color: #79c0ff !important; }
+html[data-theme="dark"] .rc-main .base-C { color: #f2cc60 !important; }
+html[data-theme="dark"] .rc-main .base-G { color: #7ee2a8 !important; }
+html[data-theme="dark"] .rc-main span[style*="color:#d9534f" i] { color: #ff7b72 !important; }
+
+html[data-theme="dark"] .rc-main blockquote,
+html[data-theme="dark"] .rc-main .info-box {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border-left-color: var(--dm-accent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .highlight-text {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent-strong) !important;
+}
+
+/* Scientific Figures & Diagrams: White Plates on Dark Cards (No Inversion) */
+html[data-theme="dark"] .rc-main .post-content .rc-table-scroll:has(> table:not(.table-style1):not(.dataTable)) {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main .structure-table,
+html[data-theme="dark"] .rc-main .binding-pocket-table {
+  background: var(--dm-surface-2) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .fluor-body-section figure img,
+html[data-theme="dark"] .rc-main .content-section img:not([src*="groupmember"]):not([src*="help/"]):not([src*="logo"]):not([src*="header/"]):not(.msp-plugin img),
+html[data-theme="dark"] .rc-main .post-content img:not([src*="groupmember"]):not([src*="help/"]):not([src*="logo"]):not([src*="header/"]):not(.msp-plugin img) {
+  background: #ffffff !important;
+  padding: 8px !important;
+  border-radius: 10px !important;
+}
+
+html[data-theme="dark"] .rc-main .controlsSection1 button,
+html[data-theme="dark"] .rc-main .controlsSection button,
+html[data-theme="dark"] .rc-main .viewer-controls button {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  padding: 2px 10px !important;
+  line-height: 1.2 !important;
+  font-size: 13px !important;
+}
+
+html[data-theme="dark"] .rc-main .controlsSection1 button:hover,
+html[data-theme="dark"] .rc-main .controlsSection button:hover,
+html[data-theme="dark"] .rc-main .viewer-controls button:hover {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .side-nav {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .side-nav-item a {
+  color: var(--dm-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Publications (/publications/) & Sequences (/sequences/)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .word-cloud-section {
+  background: var(--dm-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .word-cloud-section h3 {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .word-cloud-section p {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main #wordCloud {
+  background: var(--dm-surface) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main #searchBox {
+  background: var(--dm-bg) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main #searchBox::placeholder {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] .rc-main #searchBox:focus {
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 2px var(--dm-accent-soft) !important;
+}
+
+html[data-theme="dark"] .rc-main .button {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .button:hover {
+  background: var(--dm-accent-soft) !important;
+  background-color: var(--dm-accent-soft) !important;
+  color: var(--dm-accent-strong) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .button:disabled,
+html[data-theme="dark"] .rc-main .button:disabled:hover {
+  background: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-2) !important;
+  color: var(--dm-text-2) !important;
+  border-color: var(--dm-border) !important;
+  opacity: 0.55;
+}
+
+html[data-theme="dark"] .rc-main #pagination button {
+  background: var(--dm-surface-2) !important;
+  background-color: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main #pagination button:hover {
+  background: var(--dm-accent-soft) !important;
+  background-color: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main #pagination button.current,
+html[data-theme="dark"] .rc-main #pagination button.current:hover {
+  background: var(--dm-accent) !important;
+  background-color: var(--dm-accent) !important;
+  color: #0d1117 !important;
+  border-color: var(--dm-accent) !important;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .rc-main #pagination button:disabled,
+html[data-theme="dark"] .rc-main #pagination button:disabled:hover {
+  background: var(--dm-surface) !important;
+  color: var(--dm-text-3) !important;
+  border-color: var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-main .pagination-info {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main #selectionStatus {
+  color: var(--dm-accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Advanced Search (/advanced-search/) & Global Search (/global-search/)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main .rc-adv-lead,
+html[data-theme="dark"] .rc-main .rc-adv-empty-desc,
+html[data-theme="dark"] .rc-main .rc-adv-page .result-meta,
+html[data-theme="dark"] .rc-main .rc-adv-page .result-description {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-searchbar {
+  background: var(--dm-bg) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-searchbar:focus-within {
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 3px var(--dm-accent-soft) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-searchbar button.rc-adv-submit,
+html[data-theme="dark"] .rc-main .bento-btn.primary {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+  border: 1px solid var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-searchbar button.rc-adv-submit:hover,
+html[data-theme="dark"] .rc-main .bento-btn.primary:hover {
+  background: var(--dm-accent-strong) !important;
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .rc-main .bento-btn.secondary,
+html[data-theme="dark"] .rc-main button.rc-adv-filter-toggle,
+html[data-theme="dark"] .rc-main button.rc-adv-iconbtn {
+  background: transparent !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main button.rc-adv-filter-toggle:hover,
+html[data-theme="dark"] .rc-main button.rc-adv-iconbtn:hover,
+html[data-theme="dark"] .rc-main button.rc-adv-iconbtn.active {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-examples button.example-tag {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-accent) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-examples button.example-tag:hover {
+  background: var(--dm-accent-soft) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-page :is(.rc-adv-filter-panel, .rc-adv-results .results-header, .rc-adv-empty, .rc-adv-loading, .result-item-list) {
+  background: var(--dm-surface-2) !important;
+  border-color: var(--dm-border) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-range input,
+html[data-theme="dark"] .rc-main .rc-adv-page .filter-group select,
+html[data-theme="dark"] .rc-main .rc-adv-results .sort-controls select {
+  background: var(--dm-bg) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-page .page-number {
+  background: var(--dm-surface) !important;
+  border-color: var(--dm-border-strong) !important;
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-page .page-number.active {
+  background: var(--dm-accent) !important;
+  border-color: var(--dm-accent) !important;
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-adv-page .tag,
+html[data-theme="dark"] .rc-main .rc-adv-page button.tag {
+  background: var(--dm-accent-soft) !important;
+  color: var(--dm-accent) !important;
+  border-color: rgba(210, 168, 255, 0.32) !important;
+}
+
+/* Global Search dropdown & page */
+html[data-theme="dark"] .rc-gs-panel {
+  background: var(--dm-surface) !important;
+  border-color: var(--dm-border-strong) !important;
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .rc-gs-page-form button[type="submit"] {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Generic Inputs, Selects, Buttons, Modals, DataTables
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-main input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html[data-theme="dark"] .rc-main select,
+html[data-theme="dark"] .rc-main textarea {
+  color-scheme: dark;
+  background: var(--dm-bg);
+  color: var(--dm-text);
+  border-color: var(--dm-border-strong);
+}
+
+html[data-theme="dark"] .rc-main input::placeholder,
+html[data-theme="dark"] .rc-main textarea::placeholder {
+  color: #ffffff;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button,
+html[data-theme="dark"] .rc-main .dataTables_wrapper .dt-buttons .dt-button {
+  background: var(--dm-surface-2) !important;
+  color: var(--dm-text) !important;
+  border-color: var(--dm-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+html[data-theme="dark"] .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-active {
+  background: var(--dm-accent) !important;
+  color: #0d1117 !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu {
+  background: var(--dm-surface) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .rc-foldbridge .rc-footer,
+html[data-theme="dark"] .rc-home .rc-footer {
+  background: var(--dm-band) !important;
+  border-top: 1px solid var(--dm-border) !important;
+}
+
+html[data-theme="dark"] .rc-footer .panel-footer,
+html[data-theme="dark"] .rc-footer p,
+html[data-theme="dark"] .rc-footer .col-sm-4 {
+  color: var(--dm-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-footer a {
+  color: var(--dm-accent) !important;
+}
+
+html[data-theme="dark"] .rc-footer a:hover {
+  color: var(--dm-accent-strong) !important;
+}

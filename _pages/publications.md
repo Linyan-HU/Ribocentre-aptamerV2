@@ -890,6 +890,7 @@ function loadWordCloud(){
       const minCount = Math.min(...list.map(d => d[1]));
       const countRange = maxCount - minCount;
       
+      const isDark = document.documentElement.dataset.theme === 'dark';
       WordCloud(canvas,{
         list:list,
         gridSize:Math.round(6 * canvas.width / 800), // 减小网格密度，避免重叠
@@ -900,10 +901,12 @@ function loadWordCloud(){
           const maxFontSize = 42;
           return minFontSize + normalizedSize * (maxFontSize - minFontSize);
         },
-        backgroundColor:'#ffffff',
+        backgroundColor: isDark ? '#161b22' : '#ffffff',
         color:function(word, weight, fontSize, distance, theta){
           // 精致的颜色方案
-          const colors = ['#520049', '#7a0070', '#4a0042', '#6b0062', '#8b0080', '#5d0054'];
+          const colors = isDark
+            ? ['#d2a8ff', '#e2c5ff', '#b88cff', '#c9a0ff', '#a78bfa', '#e6edf3']
+            : ['#520049', '#7a0070', '#4a0042', '#6b0062', '#8b0080', '#5d0054'];
           return colors[Math.floor(Math.random() * colors.length)];
         },
         rotateRatio:0.1, // 减少旋转，提高可读性
@@ -951,6 +954,16 @@ $(document).ready(function(){
       loadWordCloud();
     }, 200);
   });
+
+  // 主题切换时重新渲染词云
+  let lastWcTheme = document.documentElement.dataset.theme || 'light';
+  new MutationObserver(function() {
+    const t = document.documentElement.dataset.theme || 'light';
+    if (t !== lastWcTheme) {
+      lastWcTheme = t;
+      loadWordCloud();
+    }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 });
 </script>
 </body>

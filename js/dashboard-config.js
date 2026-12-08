@@ -469,4 +469,163 @@ function resetAllFilters() {
     applyFilters();
 }
 
-console.log('Dashboard configuration loaded - 智能tooltip定位已启用'); 
+// ====== Dark-mode Plotly Theme Integration ======
+(function initPlotlyDarkTheme() {
+    const DARK = {
+        surface: '#161b22',
+        surface2: '#1c2330',
+        text: '#ffffff',
+        text2: '#ffffff',
+        accent: '#d2a8ff',
+        grid: 'rgba(255,255,255,0.08)',
+        axisLine: 'rgba(255,255,255,0.14)',
+        legendBg: 'rgba(22,27,34,0.92)',
+        legendBorder: 'rgba(255,255,255,0.12)',
+        hoverBorder: 'rgba(210,168,255,0.45)'
+    };
+
+    function isDarkTheme() {
+        return document.documentElement.dataset.theme === 'dark';
+    }
+
+    function isWhiteColor(c) {
+        if (typeof c !== 'string') return false;
+        const v = c.trim().toLowerCase();
+        return v === 'white' || v === '#fff' || v === '#ffffff';
+    }
+
+    function themeAxisForDark(axis) {
+        if (!axis || typeof axis !== 'object') return axis;
+        const next = {
+            ...axis,
+            color: DARK.text2,
+            gridcolor: DARK.grid,
+            zerolinecolor: DARK.axisLine,
+            linecolor: DARK.axisLine,
+            tickfont: { ...(axis.tickfont || {}), color: DARK.text2 }
+        };
+        const titleSize = (axis.titlefont && axis.titlefont.size) || (axis.title && axis.title.font && axis.title.font.size) || 12;
+        if (typeof axis.title === 'string') {
+            next.title = { text: axis.title, font: { size: titleSize, color: DARK.text2 } };
+        } else if (axis.title && typeof axis.title === 'object') {
+            next.title = {
+                ...axis.title,
+                font: { ...(axis.title.font || {}), size: titleSize, color: DARK.text2 }
+            };
+        }
+        if (next.titlefont) {
+            next.titlefont = { ...next.titlefont, color: DARK.text2 };
+        }
+        return next;
+    }
+
+    function themeLayoutForDark(layout) {
+        if (!layout || typeof layout !== 'object') return layout;
+        const next = {
+            ...layout,
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            font: { ...(layout.font || {}), color: DARK.text2 }
+        };
+        if (layout.xaxis) next.xaxis = themeAxisForDark(layout.xaxis);
+        if (layout.yaxis) next.yaxis = themeAxisForDark(layout.yaxis);
+        if (layout.legend && typeof layout.legend === 'object') {
+            next.legend = {
+                ...layout.legend,
+                bgcolor: DARK.legendBg,
+                bordercolor: DARK.legendBorder,
+                font: { ...(layout.legend.font || {}), color: DARK.text2 }
+            };
+        }
+        if (layout.title && typeof layout.title === 'object') {
+            next.title = {
+                ...layout.title,
+                font: { ...(layout.title.font || {}), color: DARK.accent }
+            };
+        }
+        if (Array.isArray(layout.annotations)) {
+            next.annotations = layout.annotations.map(ann => ({
+                ...ann,
+                font: { ...(ann.font || {}), color: DARK.accent }
+            }));
+        }
+        return next;
+    }
+
+    function themeTraceForDark(trace) {
+        if (!trace || typeof trace !== 'object') return trace;
+        const next = { ...trace };
+        next.hoverlabel = {
+            ...(trace.hoverlabel || {}),
+            bgcolor: DARK.surface2,
+            bordercolor: DARK.hoverBorder,
+            font: { ...((trace.hoverlabel && trace.hoverlabel.font) || {}), color: DARK.text }
+        };
+        if (trace.marker && typeof trace.marker === 'object') {
+            const marker = { ...trace.marker };
+            if (marker.line && typeof marker.line === 'object') {
+                const line = { ...marker.line };
+                if (Array.isArray(line.color)) {
+                    line.color = line.color.map(c => isWhiteColor(c) ? DARK.surface : c);
+                } else if (isWhiteColor(line.color)) {
+                    line.color = DARK.surface;
+                }
+                marker.line = line;
+            }
+            next.marker = marker;
+        }
+        if (trace.type === 'pie') {
+            if (trace.textfont && typeof trace.textfont === 'object') {
+                const tf = { ...trace.textfont };
+                if (Array.isArray(tf.color)) {
+                    tf.color = tf.color.map(c => isWhiteColor(c) ? '#0d1117' : c);
+                } else if (isWhiteColor(tf.color)) {
+                    tf.color = '#0d1117';
+                }
+                next.textfont = tf;
+            }
+            next.insidetextfont = { size: 11, ...(trace.insidetextfont || {}), color: '#0d1117' };
+            next.outsidetextfont = { size: 11, ...(trace.outsidetextfont || {}), color: DARK.text };
+        }
+        return next;
+    }
+
+    function patchPlotly() {
+        if (!window.Plotly || !window.Plotly.newPlot || window.Plotly.newPlot.__rcThemePatched) return;
+        const origNewPlot = window.Plotly.newPlot.bind(window.Plotly);
+        function themedNewPlot(gd, data, layout, config) {
+            if (!isDarkTheme()) {
+                return origNewPlot(gd, data, layout, config);
+            }
+            const nextData = Array.isArray(data) ? data.map(themeTraceForDark) : data;
+            const nextLayout = themeLayoutForDark(layout);
+            return origNewPlot(gd, nextData, nextLayout, config);
+        }
+        themedNewPlot.__rcThemePatched = true;
+        window.Plotly.newPlot = themedNewPlot;
+    }
+
+    patchPlotly();
+    document.addEventListener('DOMContentLoaded', patchPlotly);
+
+    let lastTheme = document.documentElement.dataset.theme || 'light';
+    const observer = new MutationObserver(() => {
+        const currentTheme = document.documentElement.dataset.theme || 'light';
+        if (currentTheme === lastTheme) return;
+        lastTheme = currentTheme;
+        patchPlotly();
+        if (typeof ChartModule !== 'undefined' && typeof ChartModule.createAllCharts === 'function' &&
+            typeof originalData !== 'undefined' && originalData.length > 0) {
+            ['yearChart', 'ligandChart', 'typeChart', 'scatterChart'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.classList.contains('js-plotly-plot') && window.Plotly && window.Plotly.purge) {
+                    try { window.Plotly.purge(el); } catch (e) { /* ignore */ }
+                }
+            });
+            ChartModule.createAllCharts();
+        }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+console.log('Dashboard configuration loaded - 智能tooltip定位已启用');

@@ -27,8 +27,8 @@ permalink: /
   <section class="rc-band rc-band-hero" aria-labelledby="hero-title">
     <div class="rc-band-inner">
       <div class="rc-hero-copy">
-        <h2 id="hero-title">A comprehensive database of RNA aptamers</h2>
-        <p class="rc-hero-lead">Explore RNA aptamers from SELEX sequences and 3D crystal structures to fluorescence detection and biomedical applications.</p>
+        <h2 id="hero-title">A structure-focused RNA aptamer database</h2>
+        <p class="rc-hero-lead">Collecting and organizing RNA aptamer data across SELEX sequences, 3D structures, fluorescence detection systems, and practical applications.</p>
 
         <form class="rc-hero-search" action="{{ '/advanced-search/' | relative_url }}" method="get" role="search" autocomplete="off">
           <span class="rc-hero-search-icon" aria-hidden="true">
@@ -392,15 +392,13 @@ permalink: /
         </ul>
 
         <div class="rc-about-links">
-          <a href="https://www.ribocentre.org/" target="_blank" rel="noopener">Ribocentre</a>
-          <a href="https://riboswitch.ribocentre.org/" target="_blank" rel="noopener">Ribocentre-switch</a>
           <a href="{{ '/api/' | relative_url }}">API Documentation</a>
           <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>
           <a href="{{ '/terms/' | relative_url }}">Terms of Use</a>
         </div>
       </div>
 
-      <aside class="rc-about-side" aria-label="Citation and support">
+      <aside class="rc-about-side" aria-label="Citation and database news">
         <div class="rc-cite-box">
           <div class="rc-cite-top">
             <h2>Cite Ribocentre-aptamer</h2>
@@ -413,22 +411,18 @@ permalink: /
 
         <div class="rc-news-box">
           <div class="rc-cite-top">
-            <h2>Help &amp; Feedback</h2>
+            <h2>Database news</h2>
+            <a class="rc-section-more" href="{{ '/allnews.html' | relative_url }}">All news →</a>
           </div>
-          <div class="rc-support-list">
-            <a class="rc-support-row" href="{{ '/helps/' | relative_url }}">
-              <div><strong>User Guide &amp; FAQs</strong><span>Learn how to browse structures, sequences, and tools</span></div>
-              <span class="rc-support-arrow">→</span>
-            </a>
-            <a class="rc-support-row" href="https://docs.google.com/spreadsheets/d/1YYWEy1PL9YyzxqsPtWUqqh5G2gbl4D9n7SeV7cqaSK8/edit?gid=0#gid=0" target="_blank" rel="noopener">
-              <div><strong>Submit Feedback</strong><span>Suggest new aptamers or report updates</span></div>
-              <span class="rc-support-arrow">→</span>
-            </a>
-            <a class="rc-support-row" href="mailto:miao_zhichao@gzlab.ac.cn">
-              <div><strong>Contact Us</strong><span>miao_zhichao@gzlab.ac.cn</span></div>
-              <span class="rc-support-arrow">→</span>
-            </a>
-          </div>
+          <ul class="rc-news-list">
+            {% assign updates = site.data.news | where_exp: "item", "item.headline" %}
+            {% for item in updates limit:3 %}
+            <li>
+              <span class="rc-news-date">{{ item.date | strip_html | remove: '&nbsp;' | strip }}</span>
+              <div class="rc-news-text">{{ item.headline | markdownify }}</div>
+            </li>
+            {% endfor %}
+          </ul>
         </div>
       </aside>
     </div>
